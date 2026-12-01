@@ -16,6 +16,13 @@ export async function idWilayahTerpilih(query: string | string[] | undefined): P
   return null;
 }
 
+/** Wilayah terpilih saja (desa/kelurahan aktif + nama tampilan), tanpa data pemilih. */
+export async function muatWilayahTerpilih(query: string | string[] | undefined) {
+  const id = await idWilayahTerpilih(query);
+  const desa = id ? await lihatDesa(id) : null;
+  return { desa, namaTerpilih: desa ? namaTampilan(desa.leluhur) : null };
+}
+
 /**
  * Data untuk halaman dengan pemilih wilayah. `desa` terisi hanya jika kode terpilih adalah
  * desa/kelurahan aktif; kode tingkat lebih tinggi (mis. dari tautan) hanya mengisi pemilih.
