@@ -1,4 +1,4 @@
-export const APP_NAME = "Siap Banjir";
+export const APP_NAME = "SiapOKKKKKKKKKK";
 export const APP_TAGLINE = "Pantau risiko banjir dan bersiap lebih dini";
 
 export const DISCLAIMER =
