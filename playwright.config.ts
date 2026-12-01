@@ -36,6 +36,9 @@ export default defineConfig({
   projects: [
     { name: "mobile", use: { ...devices["Pixel 7"] } },
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
+    // NFR-05: aplikasi harus berjalan di Chrome, Firefox, dan Edge.
+    { name: "firefox", use: { ...devices["Desktop Firefox"] } },
+    { name: "edge", use: { ...devices["Desktop Edge"], channel: "msedge" } },
   ],
   webServer: {
     command: `npm run start -- -p ${PORT}`,
