@@ -793,3 +793,15 @@ Yang belum ada adalah tes untuk kejadian dekat tengah malam.
   - Sama dengan jam data → teks singkat persis.
   - Dua menit kemudian → teks lengkap persis.
   - Tidak ada panggilan Open-Meteo tambahan.
+
+## D-063 · Wilayah dipilih dan diubah di Beranda, bukan di Pengaturan
+
+**Konteks.** Setelah D-054, wilayah bisa diubah di dua tempat: kartu Wilayah di Pengaturan dan tautan "Ubah" di Beranda yang mengarah ke Pengaturan. Pengguna harus berpindah halaman hanya untuk mengganti wilayah, padahal Beranda adalah halaman pertama yang dibuka dan sudah menampilkan pemilih saat wilayah belum dipilih.
+
+**Keputusan** (melanjutkan D-046 dan D-054):
+- Beranda menjadi satu-satunya tempat memilih dan mengubah wilayah. Tombol "Ubah" pada kartu "Wilayah yang dipantau" membuka `PilihWilayah` (pencarian, GPS, bertingkat) langsung di kartu itu; tombolnya berubah menjadi "Selesai". Pemilih tetap terbuka setelah wilayah baru dipilih, agar pesan hasil GPS dan pilihan bertingkat masih terlihat, lalu ditutup lewat "Selesai".
+- Kartu Wilayah dihapus dari Pengaturan. Pengaturan hanya berisi notifikasi dan catatan privasi, dengan subjudul "Atur notifikasi di perangkat ini." Wilayah terpilih tetap dibaca (`muatWilayahTerpilih`) karena langganan notifikasi terikat ke wilayah.
+- Tautan "Ubah wilayah" di halaman Risiko dan Cuaca mengarah ke `/?ubah=wilayah`, yang membuka pemilih di Beranda. Tautan "Pilih wilayah" di halaman Nomor Darurat dan petunjuk di kartu Notifikasi mengarah ke Beranda.
+- Teks dialog izin notifikasi disesuaikan: wilayah diubah di Beranda, level minimum di Pengaturan.
+
+**Diuji:** E2E alur utama dan pilih bertingkat memakai pemilih di Beranda; tautan "Ubah wilayah" di Risiko dan Cuaca mengarah ke `/?ubah=wilayah`.

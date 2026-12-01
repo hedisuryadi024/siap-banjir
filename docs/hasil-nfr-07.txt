@@ -1,0 +1,18 @@
+Uji NFR-07: ketepatan waktu pengiriman notifikasi
+Dijalankan : 1/12/2026, 14.38.53 WIB
+Filter     : hanya simulasi
+Kriteria   : minimal 95% notifikasi terkirim ≤ 120 detik setelah level dihitung
+
+Notifikasi TERKIRIM : 7
+Notifikasi GAGAL    : 0
+Notifikasi PENDING  : 0
+
+Minimum             : 0,5 detik
+Rata-rata           : 0,6 detik
+Median (P50)        : 0,6 detik
+Persentil ke-95     : 0,9 detik
+Maksimum            : 0,9 detik
+Terkirim ≤ 120 detik : 7 dari 7 (100%)
+
+Hasil: NFR-07 LULUS
+Catatan: sampel hanya 7 notifikasi; tambah percobaan agar persentil ke-95 lebih bermakna.
