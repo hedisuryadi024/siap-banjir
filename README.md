@@ -1897,6 +1897,8 @@ Dengan hasil ini, kriteria rilis nomor 1 sampai 3 pada Tabel 22 terpenuhi.
 
 **Temuan selama pengujian.** Sebelum semua test lulus, beberapa test sempat gagal. Semua kegagalan ternyata disebabkan oleh konfigurasi lingkungan, bukan kesalahan kode aplikasi. Ini sesuai dengan catatan materi tentang release testing: masalah sering baru muncul ketika sistem dijalankan di lingkungan yang berbeda. Rinciannya disajikan pada Tabel 26.
 
+hasil E2E 107 dari 108 lulus, satu tes offline gagal di Firefox karena perbedaan penanganan setOffline pada halaman yang belum di-cache, dan fitur offline sudah lulus di Chromium dan Edge.
+
 *Tabel 26 Kegagalan yang Ditemukan dan Perbaikannya*
 
 | **No** | **Gejala** | **Penyebab** | **Perbaikan** |
