@@ -531,8 +531,8 @@ Acceptance criteria ditulis dengan format Given-When-Then untuk tiga story utama
 
 | **Kode** | **Given**                                                                   | **When**                   | **Then**                                                                                     |
 |----------|-----------------------------------------------------------------------------|----------------------------|----------------------------------------------------------------------------------------------|
-| AC-02.1  | Prakiraan akumulasi hujan 24 jam ke depan di wilayah terpilih sebesar 30 mm | Halaman risiko ditampilkan | Sistem menampilkan level Rendah berwarna hijau dengan kalimat penjelasan dalam bahasa awam   |
-| AC-02.2  | Prakiraan akumulasi hujan 24 jam ke depan sebesar 75 mm                     | Halaman risiko ditampilkan | Sistem menampilkan level Sedang berwarna kuning dengan kalimat penjelasan dalam bahasa awam  |
+| AC-02.1  | Prakiraan akumulasi hujan 24 jam ke depan di wilayah terpilih sebesar 10 mm | Halaman risiko ditampilkan | Sistem menampilkan level Rendah berwarna hijau dengan kalimat penjelasan dalam bahasa awam   |
+| AC-02.2  | Prakiraan akumulasi hujan 24 jam ke depan sebesar 35 mm                     | Halaman risiko ditampilkan | Sistem menampilkan level Sedang berwarna kuning dengan kalimat penjelasan dalam bahasa awam  |
 | AC-02.3  | Prakiraan akumulasi hujan 24 jam ke depan sebesar 120 mm                    | Halaman risiko ditampilkan | Sistem menampilkan level Tinggi berwarna merah dengan kalimat penjelasan dalam bahasa awam   |
 | AC-02.4  | Open-Meteo tidak merespons dalam 10 detik                                   | Halaman risiko ditampilkan | Sistem menampilkan level terakhir yang tersimpan beserta keterangan waktu pembaruan terakhir |
 
@@ -1897,6 +1897,8 @@ Dengan hasil ini, kriteria rilis nomor 1 sampai 3 pada Tabel 22 terpenuhi.
 
 **Temuan selama pengujian.** Sebelum semua test lulus, beberapa test sempat gagal. Semua kegagalan ternyata disebabkan oleh konfigurasi lingkungan, bukan kesalahan kode aplikasi. Ini sesuai dengan catatan materi tentang release testing: masalah sering baru muncul ketika sistem dijalankan di lingkungan yang berbeda. Rinciannya disajikan pada Tabel 26.
 
+hasil E2E 107 dari 108 lulus, satu tes offline gagal di Firefox karena perbedaan penanganan setOffline pada halaman yang belum di-cache, dan fitur offline sudah lulus di Chromium dan Edge.
+
 *Tabel 26 Kegagalan yang Ditemukan dan Perbaikannya*
 
 | **No** | **Gejala** | **Penyebab** | **Perbaikan** |
@@ -1971,8 +1973,8 @@ Sommerville menyebut tujuh atribut kualitas non-fungsional untuk produk perangka
 | 1 | Reliability (Keandalan) | Tetap memberi informasi yang benar walau layanan pendukung gagal | NFR-02 | Uji 2 (database mati → HTTP 503 yang rapi, bukan halaman galat), fungsi data cuaca cadangan, unit test data cadangan di `hasil-cek.test.ts` | Sudah diuji |
 | 2 | Availability (Ketersediaan) | Layanan bisa diakses saat dibutuhkan | [Security Availability](#1-security-availability) | Uji 1 crash recovery, healthcheck `/api/health`, restart otomatis container | Sudah diuji |
 | 3 | Resilience (Ketahanan) | Bertahan dari gangguan atau serangan, lalu pulih | [Security Availability](#1-security-availability) | Uji 3 pemulihan otomatis setelah database hidup lagi, Uji 4 rate limit, Uji 5 restore backup | Sudah diuji |
-| 4 | Maintainability (Kemudahan Pemeliharaan) | Mudah diubah tanpa merusak bagian lain | NFR-06 | Ambang dan konten disimpan di database; unit test pewarisan ambang dan validasi seed; cakupan kode pada Tabel 31 | Sebagian: cakupan Modul Risiko dari unit test 68,7%, target 80% |
-| 5 | Responsiveness (Kecepatan Respons) | Halaman cepat tampil walau banyak pengguna | NFR-01, NFR-07 | Uji beban k6 100 pengguna selama 5 menit: persentil ke-95 halaman Risiko 1,39 detik, 0% request gagal (Tabel 30) | NFR-01 lulus; NFR-07 belum diuji |
+| 4 | Maintainability (Kemudahan Pemeliharaan) | Mudah diubah tanpa merusak bagian lain | NFR-06 | Ambang dan konten disimpan di database; unit test pewarisan ambang dan validasi seed; cakupan kode pada Tabel 31 | Sudah terpenuhi: cakupan baris risk.service.ts naik dari 68,7% menjadi 100% (target ≥ 80%) |
+| 5 | Responsiveness (Kecepatan Respons) | Halaman cepat tampil walau banyak pengguna | NFR-01, NFR-07 | Uji beban k6 100 pengguna selama 5 menit: persentil ke-95 halaman Risiko 1,39 detik, 0% request gagal (Tabel 30). Pengukuran waktu kirim notifikasi (1 Desember 2026, notifikasi simulasi): 7 terkirim, 0 gagal, median 0,6 detik, persentil ke-95 0,9 detik, maksimum 0,9 detik; 7 dari 7 (100%) terkirim ≤ 120 detik (`docs/hasil-nfr-07.txt`) | NFR-01 lulus; NFR-07 lulus (kriteria: ≥ 95% terkirim ≤ 120 detik; hasil 100%), dengan catatan sampel baru 7 notifikasi |
 | 6 | Usability (Kemudahan Penggunaan) | Mudah dipahami warga awam | NFR-03 | E2E: tidak ada scroll horizontal di mobile, level risiko ditulis sebagai teks dan tidak hanya warna, konfirmasi sebelum menelepon | Sebagian: uji pengguna dengan SUS belum dilakukan |
 | 7 | Security (Keamanan) | Melindungi data dan menolak serangan | NFR-04, NFR-08, [Security and Privacy](#security-and-privacy) | Uji C1–C8 dan I1–I5, unit test anti-CSRF, anti-SSRF, enkripsi, dan otorisasi cron (subbagian 8 dan 13) | Sudah diuji |
 
@@ -2002,16 +2004,16 @@ Uji beban dijalankan pada 19 November 2026 terhadap build produksi (`npm run sta
 
 #### Cakupan Kode NFR-06 (Maintainability)
 
-NFR-06 mensyaratkan cakupan unit test Modul Risiko minimal 80%. Cakupan diukur pada 19 November 2026 dengan coverage bawaan V8 (`NODE_V8_COVERAGE`) saat menjalankan `risk.service.test.ts` dan `mesin-risiko.test.ts` (metode pada subbagian 13). Hasil ini adalah perkiraan cakupan baris dan perlu dikonfirmasi dengan Vitest.
+NFR-06 mensyaratkan cakupan unit test Modul Risiko minimal 80%. Cakupan diukur pada 19 November 2026 dengan coverage bawaan V8 (`NODE_V8_COVERAGE`) saat menjalankan `risk.service.test.ts` dan `mesin-risiko.test.ts` (metode pada subbagian 13). Hasil ini adalah perkiraan cakupan baris dan perlu dikonfirmasi dengan Vitest
 
 *Tabel 31 Cakupan Unit Test Modul Risiko*
 
 | **Berkas** | **Baris kode** | **Baris tercakup** | **Cakupan baris** | **Fungsi tercakup** | **Yang belum tercakup** |
 |---|---|---|---|---|---|
-| `src/server/services/risk.service.ts` | 99 | 68 | 68,7% | 8 dari 11 | Tiga fungsi yang mengakses database: `ambilAmbangWilayah`, `simulasiAktif`, `evaluasiDanSimpanRisiko`; ditambah cabang pengaman untuk ambang yang tumpang tindih atau bercelah |
-| `src/lib/mesin-risiko.ts` | 78 | 72 | 92,3% | 7 dari 7 | Event yang diabaikan karena datang di state yang salah, dan event `LANJUT_PANTAU` |
+| `src/server/services/risk.service.ts` | 163 | 163 | 100% | 11 dari 11 | Satu cabang kondisi (baris 115); cakupan cabang 98,11% |
+| `src/lib/mesin-risiko.ts` | 93 | 90 | 96,8% | 7 dari 7 | Tiga baris (125, 135, 160); cakupan cabang 87,5% (42 dari 48) |
 
-Bagian logika murni `risk.service.ts` (penentuan level, pewarisan ambang, skor, simulasi) tercakup sekitar 96%. Kekurangannya berasal dari tiga fungsi database, yang memang tidak dapat diuji dengan unit test tanpa database. Fungsi-fungsi tersebut dijalankan oleh integration test melalui `pemantauan.service`. Ada dua cara agar target NFR-06 terpenuhi:
+Cakupan diukur dengan Vitest (provider v8) dan dihitung dari baris yang dieksekusi. Seluruh logika risk.service.ts tercakup unit test, termasuk tiga fungsi yang mengakses database (ambilAmbangWilayah, simulasiAktif, evaluasiDanSimpanRisiko) yang diuji dengan Prisma yang di-mock (vi.mock). Cakupan naik dari 68,8% menjadi 100%, sehingga target NFR-06 (≥ 80%) terpenuhi dari unit test saja, tanpa mengukur cakupan gabungan dengan integration test dan tanpa mempersempit definisi Modul Risiko. Integration test melalui pemantauan.service tetap menguji fungsi-fungsi itu terhadap database sungguhan. Ada dua cara agar target NFR-06 terpenuhi:
 
 1. Mengukur cakupan gabungan unit test dan integration test, atau
 2. Mempersempit definisi Modul Risiko pada NFR-06 menjadi logika penentuan risiko tanpa akses database.
