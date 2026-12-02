@@ -2002,7 +2002,7 @@ Uji beban dijalankan pada 19 November 2026 terhadap build produksi (`npm run sta
 
 #### Cakupan Kode NFR-06 (Maintainability)
 
-NFR-06 mensyaratkan cakupan unit test Modul Risiko minimal 80%. Cakupan diukur pada 19 November 2026 dengan coverage bawaan V8 (`NODE_V8_COVERAGE`) saat menjalankan `risk.service.test.ts` dan `mesin-risiko.test.ts` (metode pada subbagian 13). Hasil ini adalah perkiraan cakupan baris dan perlu dikonfirmasi dengan Vitest.
+NFR-06 mensyaratkan cakupan unit test Modul Risiko minimal 80%. Cakupan diukur pada 19 November 2026 dengan coverage bawaan V8 (`NODE_V8_COVERAGE`) saat menjalankan `risk.service.test.ts` dan `mesin-risiko.test.ts` (metode pada subbagian 13). Hasil ini adalah perkiraan cakupan baris dan perlu dikonfirmasi dengan Vitest
 
 *Tabel 31 Cakupan Unit Test Modul Risiko*
 
